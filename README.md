@@ -1,20 +1,31 @@
-# java-explore-with-me
+# ExploreWithMe
 
-ExploreWithMe — сервис для публикации событий и поиска компании.
+ExploreWithMe is a service for publishing events and finding people to join them.
 
-## Дополнительная функциональность: комментарии к событиям
+## Additional Feature: Event Comments
 
-- Авторизованные пользователи оставляют комментарии к опубликованным событиям, могут редактировать и удалять их.
-- После модерации администратора (публикация или отклонение) комментарии становятся доступны в публичном API.
-- Повторное редактирование возвращает комментарий на модерацию.
-- Ссылка на пул-реквест: https://github.com/acoent/java-explore-with-me/pull/4
+Authorized users can leave comments on published events, edit and delete their comments.
 
-### Эндпоинты
+After administrator moderation (publishing or rejection), comments become available through the public API.
 
-- **Публичный**: `GET /events/{eventId}/comments`
-- **Пользовательский**: `POST /users/{userId}/events/{eventId}/comments`, `GET /users/{userId}/comments`, `PATCH /users/{userId}/comments/{commentId}`, `DELETE /users/{userId}/comments/{commentId}`
-- **Административный**: `GET /admin/comments`, `PATCH /admin/comments/{commentId}`, `DELETE /admin/comments/{commentId}`
+Editing an already published comment sends it back to moderation.
 
-### Postman-тесты
+## Endpoints
 
-Коллекция для быстрой проверки сценариев: `postman/feature.json`. Перед запуском настройте переменную `baseUrl`.
+### Public API
+- `GET /events/{eventId}/comments` — get comments for an event
+
+### User API
+- `POST /users/{userId}/events/{eventId}/comments` — add a comment to an event
+- `GET /users/{userId}/comments` — get user's comments
+- `PATCH /users/{userId}/comments/{commentId}` — edit a comment
+- `DELETE /users/{userId}/comments/{commentId}` — delete a comment
+
+### Admin API
+- `GET /admin/comments` — get all comments for moderation
+- `PATCH /admin/comments/{commentId}` — publish or reject a comment
+- `DELETE /admin/comments/{commentId}` — delete a comment
+
+## Postman Tests
+
+A Postman collection is available for quick API testing:
