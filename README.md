@@ -2,6 +2,29 @@
 
 ExploreWithMe is a service for publishing events and finding people to join them.
 
+## Quickstart
+
+From the repository root, start Docker and run:
+
+```sh
+docker compose up --build -d
+docker compose ps
+curl -f http://localhost:8080/actuator/health
+curl -f http://localhost:9090/actuator/health
+```
+
+The main API is available on port 8080 and the statistics service on port 9090. See the [main API specification](ewm-main-service-spec.json), [statistics API specification](ewm-stats-service-spec.json), and [Postman collections](postman). Run `docker compose down` to stop the services.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Client --> Main["Main API (8080)"]
+    Main --> MainDB[("Events database")]
+    Main --> Stats["Statistics service (9090)"]
+    Stats --> StatsDB[("Statistics database")]
+```
+
 ## Additional Feature: Event Comments
 
 Authorized users can leave comments on published events, edit and delete their comments.
